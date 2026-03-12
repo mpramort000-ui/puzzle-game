@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Hard Puzzle Game Online</title>
+
+<meta name="description" content="Play a free hard puzzle game online. Challenge your brain with this sliding puzzle game.">
+
+<style>
+
+body{
+font-family:Arial;
+text-align:center;
+background:#111;
+color:white;
+}
+
+#board{
+width:300px;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(3,100px);
+gap:5px;
+}
+
+.tile{
+width:100px;
+height:100px;
+background:#00a8ff;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:30px;
+cursor:pointer;
+}
+
+.empty{
+background:#333;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🧩 Hard Puzzle Game</h1>
+<p>Can you solve this puzzle?</p>
+
+<div id="board"></div>
+
+<script>
+
+let board=[1,2,3,4,5,6,7,8,null]
+
+function shuffle(){
+board.sort(()=>Math.random()-0.5)
+}
+
+function draw(){
+
+let boardDiv=document.getElementById("board")
+boardDiv.innerHTML=""
+
+board.forEach((num,i)=>{
+
+let tile=document.createElement("div")
+
+if(num===null){
+tile.className="tile empty"
+}else{
+tile.className="tile"
+tile.innerText=num
+tile.onclick=()=>move(i)
+}
+
+boardDiv.appendChild(tile)
+
+})
+
+}
+
+function move(i){
+
+let empty=board.indexOf(null)
+
+let valid=[empty-1,empty+1,empty-3,empty+3]
+
+if(valid.includes(i)){
+[board[i],board[empty]]=[board[empty],board[i]]
+draw()
+checkWin()
+}
+
+}
+
+function checkWin(){
+
+let win=[1,2,3,4,5,6,7,8,null]
+
+if(board.every((v,i)=>v===win[i])){
+alert("You win!")
+}
+
+}
+
+shuffle()
+draw()
+
+</script>
+
+</body>
+</html>
